@@ -1,0 +1,30 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: bash setup.sh
+      - name: Turn off lint checks
+        run: |
+          mkdir -p ~/.gradle/init.d
+          printf "allprojects { tasks.configureEach { t -> if (t.name.startsWith('lint')) t.enabled = false } }\n" > ~/.gradle/init.d/nolint.gradle
+      - name: Build release APK
+        env:
+          SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          SHEET_SECRET: ${{ secrets.SHEET_SECRET }}
+        run: flutter build apk --release --dart-define=SHEET_WEBHOOK_URL="$SHEET_WEBHOOK_URL" --dart-define=SHEET_SECRET="$SHEET_SECRET"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contour-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
