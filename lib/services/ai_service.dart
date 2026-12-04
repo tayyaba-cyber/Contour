@@ -125,7 +125,7 @@ class CustomKeyService implements AiNutritionService {
         ];
         final r = await client.post(Uri.parse('https://api.openai.com/v1/chat/completions'), headers: {'Authorization': 'Bearer $key', 'Content-Type': 'application/json'}, body: jsonEncode({'model': modelName.isEmpty ? 'gpt-4o-mini' : modelName, 'messages': [if (system != null) {'role': 'system', 'content': system}, {'role': 'user', 'content': content}]})).timeout(const Duration(seconds: 60));
         final body = jsonDecode(r.body);
-        if (r.statusCode != 200) throw AiException('OpenAI ${r.statusCode}: ${body is Map ? body['error']?['message'] ?? 'Request failed' : 'Request failed'}');
+        if (r.statusCode != 200) throw AiException("OpenAI ${r.statusCode}: ${body is Map ? body['error']?['message'] ?? 'Request failed' : 'Request failed'}");
         return body['choices'][0]['message']['content'] as String;
       }
       final parts = <Map<String, dynamic>>[
@@ -136,7 +136,7 @@ class CustomKeyService implements AiNutritionService {
       final uri = Uri.https('generativelanguage.googleapis.com', '/v1beta/models/$model:generateContent', {'key': key});
       final r = await client.post(uri, headers: {'Content-Type': 'application/json'}, body: jsonEncode({if (system != null) 'systemInstruction': {'parts': [{'text': system}]}, 'contents': [{'role': 'user', 'parts': parts}], 'generationConfig': {'temperature': temp}})).timeout(const Duration(seconds: 60));
       final body = jsonDecode(r.body);
-      if (r.statusCode != 200) throw AiException('Gemini ${r.statusCode}: ${body is Map ? body['error']?['message'] ?? 'Request failed' : 'Request failed'}');
+      if (r.statusCode != 200) throw AiException("Gemini ${r.statusCode}: ${body is Map ? body['error']?['message'] ?? 'Request failed' : 'Request failed'}");
       final cands = body['candidates'] as List?;
       if (cands == null || cands.isEmpty) throw AiException('The AI returned no answer. Try again.');
       final text = (cands.first['content']?['parts'] as List?)?.where((p) => p['text'] != null).map((p) => p['text'].toString()).join('\n');
