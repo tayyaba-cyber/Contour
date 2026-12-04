@@ -6,10 +6,10 @@ import 'package:firebase_core/firebase_core.dart';
 
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform => const FirebaseOptions(
-        apiKey: 'REPLACE_ME',
-        appId: 'REPLACE_ME',
-        messagingSenderId: 'REPLACE_ME',
-        projectId: 'REPLACE_ME',
-        storageBucket: 'REPLACE_ME',
+        apiKey: 'AIzaSyDbxprcSYTT0NKZl3OdFAfPgEPDCSxtZtY',
+        appId: '1:162471091800:android:739ec2c1f96fd4a5e9f42d',
+        messagingSenderId: '162471091800',
+        projectId: 'contour-70772',
+        storageBucket: 'contour-70772.firebasestorage.app',
       );
 }
